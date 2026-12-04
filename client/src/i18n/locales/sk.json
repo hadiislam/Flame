@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Mesačný rozpočet žetónov",
     "remaining": "zostávajúci",
     "used": "Používané",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Požiadavky na chat od začiatku tohto kalendárneho mesiaca, iba pri modeloch so zverejnenou mesačnou kvótou. Všetky modely spolu použili {total}. Prevádzka, ktorú posielate poskytovateľovi mimo FreeLLMAPI, sa nezapočítava.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Verzia {version} je pripravená na inštaláciu",
     "releaseNotes": "Poznámky k vydaniu",
     "tryAgain": "Skúsiť znova",
-    "offline": "Skontrolujte pripojenie na internet a skúste to znova."
+    "offline": "Skontrolujte pripojenie na internet a skúste to znova.",
+    "storeTitle": "Aktualizácie prichádzajú z Microsoft Store",
+    "storeDetail": "Nepoužívajte inštalátor .exe. Nainštaluje druhú aplikáciu s oddelenými údajmi.",
+    "openStore": "Otvoriť Store"
   },
   "search": {
     "tab": "Search",

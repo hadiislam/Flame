@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "ყოველთვიური სიმბოლური ბიუჯეტი",
     "remaining": "დარჩენილი",
     "used": "გამოყენებულია",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "ჩატის მოთხოვნები ამ კალენდარული თვის დასაწყისიდან, მხოლოდ გამოქვეყნებული თვიური კვოტის მქონე მოდელებზე. ყველა მოდელმა ერთად გამოიყენა {total}. FreeLLMAPI-ის გარეთ პროვაიდერთან გაგზავნილი ტრაფიკი არ ითვლება.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "ვერსია {version} მზადაა დასაყენებლად",
     "releaseNotes": "გამოშვების შენიშვნები",
     "tryAgain": "ხელახლა ცდა",
-    "offline": "შეამოწმეთ ინტერნეტკავშირი და სცადეთ ხელახლა."
+    "offline": "შეამოწმეთ ინტერნეტკავშირი და სცადეთ ხელახლა.",
+    "storeTitle": "განახლებები მოდის Microsoft Store-დან",
+    "storeDetail": "ნუ გამოიყენებთ ინსტალერს .exe. ის აყენებს მეორე აპს ცალკე მონაცემებით.",
+    "openStore": "Store-ის გახსნა"
   },
   "search": {
     "tab": "Search",

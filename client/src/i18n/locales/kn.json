@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "ಮಾಸಿಕ ಟೋಕನ್ ಬಜೆಟ್",
     "remaining": "ಉಳಿದಿದೆ",
     "used": "ಬಳಸಲಾಗಿದೆ",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "ಈ ಕ್ಯಾಲೆಂಡರ್ ತಿಂಗಳ ಆರಂಭದಿಂದ ಚಾಟ್ ವಿನಂತಿಗಳು, ಪ್ರಕಟಿತ ಮಾಸಿಕ ಕೋಟಾ ಇರುವ ಮಾದರಿಗಳಲ್ಲಿ ಮಾತ್ರ. ಎಲ್ಲಾ ಮಾದರಿಗಳು ಒಟ್ಟಾಗಿ {total} ಬಳಸಿವೆ. FreeLLMAPI ಹೊರಗೆ ಪೂರೈಕೆದಾರರಿಗೆ ಕಳುಹಿಸುವ ಟ್ರಾಫಿಕ್ ಎಣಿಕೆಯಾಗುವುದಿಲ್ಲ.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "ಆವೃತ್ತಿ {version} ಸ್ಥಾಪನೆಗೆ ಸಿದ್ಧವಾಗಿದೆ",
     "releaseNotes": "ಬಿಡುಗಡೆ ಟಿಪ್ಪಣಿಗಳು",
     "tryAgain": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
-    "offline": "ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+    "offline": "ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "storeTitle": "ಅಪ್‌ಡೇಟ್‌ಗಳು Microsoft Store ನಿಂದ ಬರುತ್ತವೆ",
+    "storeDetail": "ಸೆಟಪ್ .exe ಬಳಸಬೇಡಿ. ಅದು ಬೇರೆ ಡೇಟಾದೊಂದಿಗೆ ಎರಡನೇ ಆ್ಯಪ್ ಅನ್ನು ಸ್ಥಾಪಿಸುತ್ತದೆ.",
+    "openStore": "Store ತೆರೆಯಿರಿ"
   },
   "search": {
     "tab": "Search",

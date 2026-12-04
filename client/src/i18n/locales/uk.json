@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Місячний бюджет токенів",
     "remaining": "залишилося",
     "used": "використовується",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Запити чату від початку цього календарного місяця, лише для моделей з опублікованою місячною квотою. Усі моделі разом використали {total}. Трафік, який ви надсилаєте провайдеру поза FreeLLMAPI, не враховується.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Версія {version} готова до встановлення",
     "releaseNotes": "Примітки до випуску",
     "tryAgain": "Спробувати ще раз",
-    "offline": "Перевірте підключення до інтернету й спробуйте ще раз."
+    "offline": "Перевірте підключення до інтернету й спробуйте ще раз.",
+    "storeTitle": "Оновлення надходять із Microsoft Store",
+    "storeDetail": "Не використовуйте інсталятор .exe. Він встановлює другу програму з окремими даними.",
+    "openStore": "Відкрити Store"
   },
   "search": {
     "tab": "Search",

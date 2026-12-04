@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Oylik token byudjeti",
     "remaining": "qolgan",
     "used": "ishlatilgan",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Ushbu kalendar oyi boshidan beri chat so'rovlari, faqat e'lon qilingan oylik kvotasi bor modellarda. Barcha modellar birgalikda {total} ishlatdi. FreeLLMAPI'dan tashqarida provayderga yuborgan trafikingiz hisoblanmaydi.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "{version} versiyasi o‘rnatishga tayyor",
     "releaseNotes": "Reliz eslatmalari",
     "tryAgain": "Qayta urinish",
-    "offline": "Internet aloqangizni tekshirib, qayta urinib ko‘ring."
+    "offline": "Internet aloqangizni tekshirib, qayta urinib ko‘ring.",
+    "storeTitle": "Yangilanishlar Microsoft Store orqali keladi",
+    "storeDetail": "O‘rnatish .exe faylidan foydalanmang. U alohida ma’lumotli ikkinchi ilovani o‘rnatadi.",
+    "openStore": "Store’ni ochish"
   },
   "search": {
     "tab": "Search",

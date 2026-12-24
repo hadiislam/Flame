@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Introduza a sua palavra-passe para alterar o proxy"
   },
   "common": {
+    "add": "Add",
     "save": "Guardar",
     "saving": "A salvar...",
     "cancel": "Cancelar",
@@ -352,6 +353,11 @@
     "cooldownCeiling10m": "10 minutos",
     "cooldownCeiling1h": "1 hora",
     "cooldownCeiling6h": "6 horas",
+    "maxConcurrencyPerKey": "Máximo de pedidos em curso por chave",
+    "maxConcurrencyPerKeyHint": "Quantos pedidos uma chave pode tratar ao mesmo tempo. Se a chave estiver ocupada, responde outro modelo livre. Se nenhum estiver livre, o pedido espera até 30 segundos.",
+    "maxConcurrencyPerKeyDefault": "Predefinida",
+    "maxConcurrencyPerKeyUnlimited": "Ilimitado",
+    "maxConcurrencyPerKeyAdd": "Limitar um fornecedor",
     "moreOptions": "Mais opções",
     "peakActive": "(horas de ponta)",
     "peakActiveHint": "O ajuste de horas de ponta está ativo neste momento, por isso estes não são os pesos do próprio preset: 60% do peso da velocidade passou para a fiabilidade.",
@@ -474,6 +480,8 @@
     "anthropicSave": "Guardar mapeamento",
     "anthropicSaved": "Salvo",
     "anthropicNote": "Anthropic clientes mantêm os seus nomes Claude modelos incorporados; O mapeamento acima decide como cada um entra na sua piscina.",
+    "anthropicRefuse": "Recusar nomes Claude sem modelo",
+    "anthropicRefuseHint": "Quando uma família acima está em Auto, devolve um erro em vez da resposta de outro modelo.",
     "familyDefault": "Padrão",
     "familyOpus": "Opus",
     "familySonnet": "Soneto",
@@ -662,6 +670,8 @@
     "ollamaKeyRequired": "Chave de API obrigatória",
     "claudeAliases": "Aliases de descoberta do Claude Code",
     "claudeAliasesHint": "Exponha aliases claude/<model> para que o seletor de modelos do gateway possa listar o catálogo.",
+    "allowedWebsitesTitle": "Sites permitidos",
+    "allowedWebsitesDesc": "Estes sites podem chamar este servidor a partir do navegador. Continuam a precisar da sua chave de API.",
     "mcpServer": "Servidor MCP",
     "mcpServerHint": "Expõe o ponto final /mcp aos clientes de agente. As instalações novas começam desligadas.",
     "urlTokensTitle": "Tokens de URL revogáveis",
@@ -777,6 +787,8 @@
     "testThrottled": "Aguarde {seconds}s antes de testar este modelo novamente.",
     "noModelsForProvider": "Nenhum modelo configurado para este fornecedor.",
     "testModels": "Testar modelos",
+    "dailyRequestCapLabel": "Limite diário de pedidos",
+    "dailyTokenCapLabel": "Limite diário de tokens",
     "monthlyRequestCapLabel": "Limite mensal de pedidos",
     "monthlyTokenCapLabel": "Limite mensal de tokens",
     "capUnlimitedPlaceholder": "Ilimitado",
@@ -1324,7 +1336,9 @@
       "intro": "Ligue ferramentas de programação a um único gateway de modelos gratuitos com configuração gerada e segura para cópias de segurança.",
       "all": "Agentes",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "A aplicação de secretária do ChatGPT usa estas mesmas definições, por isso também muda para o FreeLLMAPI. Pode anular aqui a qualquer momento.",
+      "undone": "As suas definições anteriores foram repostas. Reinicie o {name} e a aplicação de secretária do ChatGPT se estiverem abertos."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",

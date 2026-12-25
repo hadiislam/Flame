@@ -74,7 +74,7 @@
     "reauthProxyTitle": "Gib dein Passwort ein, um den Proxy zu ändern"
   },
   "common": {
-    "add": "Add",
+    "add": "Hinzufügen",
     "save": "Speichern",
     "saving": "Sparen…",
     "cancel": "Abbrechen",
@@ -672,6 +672,8 @@
     "claudeAliasesHint": "Stellen Sie claude/<model>-Aliase bereit, damit die Modellauswahl des Gateways den Katalog auflisten kann.",
     "allowedWebsitesTitle": "Erlaubte Websites",
     "allowedWebsitesDesc": "Diese Websites können diesen Server aus einem Browser aufrufen. Sie brauchen trotzdem deinen API-Schlüssel.",
+    "requestLimitTitle": "Anfragelimit",
+    "requestLimitDesc": "Anfragen pro Minute von einer IP-Adresse. 0 bedeutet kein Limit.",
     "mcpServer": "MCP-Server",
     "mcpServerHint": "Stellt den /mcp-Endpunkt für Agent-Clients bereit. Neue Installationen starten deaktiviert.",
     "urlTokensTitle": "Widerrufbare URL-Tokens",
@@ -1192,8 +1194,10 @@
     "activating": "Aktivieren…",
     "keyHint": "Ihr Schlüssel befindet sich in Ihrer Kauf-E-Mail und auf der Post-Checkout-Seite. Verloren?",
     "recoverKey": "Stellen Sie es auf der Website wieder her",
-    "upsellTitle": "Gehen Sie für 19 $ pro Jahr live",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ pro Jahr",
     "upsellDescription": "Neue kostenlose Modelle, sobald sie verfügbar sind, statt 30 Tage später. Ein Schlüssel, jedes Gerät. Jederzeit kündbar; Der Router bleibt für immer frei.",
+    "aheadLabel": "Neue Modelle im Live-Feed, die noch nicht im kostenlosen Katalog sind",
+    "ownKeys": "Anfragen nutzen weiterhin deine eigenen Anbieterschlüssel und die kostenlosen Limits der Anbieter.",
     "goPremium": "Gehen Sie Premium",
     "bundled": "gebündelt",
     "planGeneric": "Premium"

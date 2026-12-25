@@ -1609,13 +1609,13 @@ function classifyRoutingDiagLine(line: string): RoutingDiagClass {
   if (l.includes('< estimated')) return 'too_large';
   const monthlyReasons = l.match(/key\(s\) — (.*)$/)?.[1];
   if (monthlyReasons?.split(', ').every(reason => /^monthly-budget-cap:\d+$/.test(reason))) return 'monthly_budget';
-  // A model with one key that cannot serve it (scope, other endpoint) and one
+  // A model with one key that cannot serve it (for example, no provider for its address) and one
   // that is only cooling down still has capacity that recovers by itself:
-  // time-bound, not config. Without this, "custom-key-mismatch:1, cooldown:1"
+  // time-bound, not config. Without this, "no-resolved-provider:1, cooldown:1"
   // read as config, and an image request whose only vision model was
   // rate-limited came back as no_vision_model (#2061).
   if (monthlyReasons?.split(', ').some(reason => TIME_BOUND_REASON.test(reason) && !reason.startsWith('monthly-budget-cap'))) return 'time_bound';
-  if (/no provider registered|no enabled\+healthy key|no usable key|decrypt-error|no-resolved-provider|custom-key-mismatch/.test(l)) return 'config';
+  if (/no provider registered|no enabled\+healthy key|no usable key|decrypt-error|no-resolved-provider/.test(l)) return 'config';
   if (TIME_BOUND_REASON.test(l)) return 'time_bound';
   return 'other';
 }
@@ -1650,10 +1650,12 @@ export function failoverDeadEndNote(routeErr: any, strictPinnedModel?: string): 
  * How to report that no provider key can serve a request. A missing key is not
  * fixed by waiting, and coding agents resend a 503 (Codex up to 30 times) before
  * they show its message, so it is a 400 (#2569). A key that is only failing its
- * health check can come back by itself: that stays a retryable 503.
+ * health check can come back by itself: that stays a retryable 503. So does a key
+ * that worked before and now has a rejected check: only the third in a row turns
+ * it off. A key that never worked is a wrong key, and waiting does not fix it.
  */
 export function noProviderKeyError(): Pick<ExhaustionBody, 'kind' | 'status' | 'type' | 'code'> {
-  const mayRecover = getDb().prepare("SELECT 1 FROM api_keys WHERE enabled = 1 AND status = 'error' LIMIT 1").get() !== undefined;
+  const mayRecover = getDb().prepare("SELECT 1 FROM api_keys WHERE enabled = 1 AND (status = 'error' OR (status = 'invalid' AND last_healthy_at IS NOT NULL)) LIMIT 1").get() !== undefined;
   return mayRecover
     ? { kind: 'unavailable', status: 503, type: 'service_unavailable', code: 'no_providers_configured' }
     : { kind: 'bad_request', status: 400, type: 'invalid_request_error', code: 'no_providers_configured' };

@@ -74,7 +74,7 @@
     "reauthProxyTitle": "Masukkan kata laluan anda untuk menukar proksi"
   },
   "common": {
-    "add": "Add",
+    "add": "Tambah",
     "save": "Simpan",
     "saving": "Menyimpan...",
     "cancel": "Batal",
@@ -672,6 +672,8 @@
     "claudeAliasesHint": "Dedahkan alias claude/<model> supaya pemilih model gateway dapat menyenaraikan katalog.",
     "allowedWebsitesTitle": "Laman web yang dibenarkan",
     "allowedWebsitesDesc": "Laman web ini boleh memanggil pelayan ini daripada pelayar. Laman itu masih memerlukan kunci API anda.",
+    "requestLimitTitle": "Had permintaan",
+    "requestLimitDesc": "Permintaan seminit daripada satu alamat IP. 0 bermaksud tiada had.",
     "mcpServer": "Pelayan MCP",
     "mcpServerHint": "Mendedahkan titik akhir /mcp kepada klien ejen. Pemasangan baharu bermula dalam keadaan dimatikan.",
     "urlTokensTitle": "Token URL boleh dibatalkan",
@@ -1192,8 +1194,10 @@
     "activating": "Mengaktifkan...",
     "keyHint": "Kunci anda ada dalam emel pembelian dan di halaman selepas pembayaran. Hilang?",
     "recoverKey": "Pulihkan di laman web",
-    "upsellTitle": "Siaran langsung dengan harga $19 setahun",
+    "upsellTitle": "FreeLLMAPI Premium: $19 setahun",
     "upsellDescription": "Model percuma baru sebaik sahaja ia wujud, bukannya 30 hari kemudian. Satu kunci, setiap peranti. Batalkan bila-bila masa; Router kekal kosong selama-lamanya.",
+    "aheadLabel": "Model baharu dalam suapan langsung yang belum ada dalam katalog percuma",
+    "ownKeys": "Permintaan masih menggunakan kunci pembekal anda sendiri dan had percuma pembekal.",
     "goPremium": "Pilih Premium",
     "bundled": "dibundel",
     "planGeneric": "Premium"

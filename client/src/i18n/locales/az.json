@@ -74,7 +74,7 @@
     "reauthProxyTitle": "Proksini dəyişmək üçün şifrənizi daxil edin"
   },
   "common": {
-    "add": "Add",
+    "add": "Əlavə et",
     "save": "Xilas et",
     "saving": "Qurtarmaq...",
     "cancel": "Ləğv etmək",
@@ -672,6 +672,8 @@
     "claudeAliasesHint": "Şlüzün model seçicisi kataloqu göstərə bilsin deyə claude/<model> aliaslarını açın.",
     "allowedWebsitesTitle": "İcazə verilən saytlar",
     "allowedWebsitesDesc": "Bu saytlar serverə brauzerdən müraciət edə bilər. Onlara yenə də API açarınız lazımdır.",
+    "requestLimitTitle": "Sorğu limiti",
+    "requestLimitDesc": "Bir IP ünvanından dəqiqədə sorğu sayı. 0 limit yoxdur deməkdir.",
     "mcpServer": "MCP serveri",
     "mcpServerHint": "/mcp son nöqtəsini agent klientlərinə açır. Yeni quraşdırmalar sönülü başlayır.",
     "urlTokensTitle": "Ləğv edilə bilən URL tokenləri",
@@ -1192,8 +1194,10 @@
     "activating": "Aktivləşdirirəm...",
     "keyHint": "Açarınız alış e-poçtunda və ödənişdən sonrakı səhifədədir. İtirdin?",
     "recoverKey": "Saytda bərpa edin",
-    "upsellTitle": "İldə 19 dollara yaşa",
+    "upsellTitle": "FreeLLMAPI Premium: ildə 19 $",
     "upsellDescription": "Yeni pulsuz modellər mövcud olduğu anda, 30 gün sonra yox. Bir açar, hər cihaz. İstənilən vaxt ləğv edə bilərsiniz; Router həmişə boş qalır.",
+    "aheadLabel": "Canlı yayımda olan, pulsuz kataloqda hələ olmayan yeni modellər",
+    "ownKeys": "Sorğular yenə öz provayder açarlarınızı və provayderlərin pulsuz limitlərini istifadə edir.",
     "goPremium": "Go Premium",
     "bundled": "paketlənmiş",
     "planGeneric": "Premium"

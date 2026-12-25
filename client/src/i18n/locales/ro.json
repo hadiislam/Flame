@@ -74,7 +74,7 @@
     "reauthProxyTitle": "Introdu parola pentru a schimba proxy-ul"
   },
   "common": {
-    "add": "Add",
+    "add": "Adaugă",
     "save": "Salvează",
     "saving": "Salvând...",
     "cancel": "Anulează",
@@ -672,6 +672,8 @@
     "claudeAliasesHint": "Expune aliasurile claude/<model> pentru ca selectorul de modele al gateway-ului să poată lista catalogul.",
     "allowedWebsitesTitle": "Site-uri permise",
     "allowedWebsitesDesc": "Aceste site-uri pot apela acest server din browser. Au nevoie în continuare de cheia ta API.",
+    "requestLimitTitle": "Limită de cereri",
+    "requestLimitDesc": "Cereri pe minut de la o adresă IP. 0 înseamnă fără limită.",
     "mcpServer": "Server MCP",
     "mcpServerHint": "Expune endpointul /mcp către clienții agent. Instalările noi pornesc dezactivate.",
     "urlTokensTitle": "Tokenuri URL revocabile",
@@ -1192,8 +1194,10 @@
     "activating": "Activare...",
     "keyHint": "Cheia ta este în adresa de email de achiziție și pe pagina de după finalizarea comenzii. Ai pierdut-o?",
     "recoverKey": "Recuperează-l pe site",
-    "upsellTitle": "Mergi live pentru 19 dolari pe an",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ pe an",
     "upsellDescription": "Modele noi gratuite imediat ce apar, nu după 30 de zile. O singură cheie, fiecare dispozitiv. Anulează oricând; Routerul rămâne liber pentru totdeauna.",
+    "aheadLabel": "Modele noi în fluxul live, care nu sunt încă în catalogul gratuit",
+    "ownKeys": "Cererile folosesc în continuare propriile chei de furnizor și limitele gratuite ale furnizorilor.",
     "goPremium": "Go Premium",
     "bundled": "Grupate",
     "planGeneric": "Premium"

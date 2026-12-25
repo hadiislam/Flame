@@ -74,7 +74,7 @@
     "reauthProxyTitle": "Anna salasanasi vaihtaaksesi välityspalvelimen"
   },
   "common": {
-    "add": "Add",
+    "add": "Lisää",
     "save": "Tallenna",
     "saving": "Säästäminen...",
     "cancel": "Peruuta",
@@ -672,6 +672,8 @@
     "claudeAliasesHint": "Julkaise claude/<model>-aliakset, jotta yhdyskäytävän mallivalitsin voi listata katalogin.",
     "allowedWebsitesTitle": "Sallitut sivustot",
     "allowedWebsitesDesc": "Nämä sivustot voivat kutsua tätä palvelinta selaimesta. Ne tarvitsevat silti API-avaimesi.",
+    "requestLimitTitle": "Pyyntöraja",
+    "requestLimitDesc": "Pyyntöjä minuutissa yhdestä IP-osoitteesta. 0 tarkoittaa, ettei rajaa ole.",
     "mcpServer": "MCP-palvelin",
     "mcpServerHint": "Julkaisee /mcp-päätepisteen agenttiasiakkaille. Uusissa asennuksissa se on aluksi pois päältä.",
     "urlTokensTitle": "Peruutettavat URL-tokenit",
@@ -1192,8 +1194,10 @@
     "activating": "Aktivoidaan...",
     "keyHint": "Avaimesi löytyy ostosähköpostistasi ja jälkikassasivulta. Kadotitko sen?",
     "recoverKey": "Palauta se verkkosivuilta",
-    "upsellTitle": "Mene elämään 19 dollarilla vuodessa",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ vuodessa",
     "upsellDescription": "Uusia ilmaisia malleja heti kun ne ovat olemassa, eivätkä 30 päivän päästä. Yksi avain, jokainen laite. Peruuta milloin tahansa; Reititin pysyy vapaana ikuisesti.",
+    "aheadLabel": "Uudet mallit live-syötteessä, eivät vielä ilmaisessa luettelossa",
+    "ownKeys": "Pyynnöt käyttävät edelleen omia palveluntarjoaja-avaimiasi ja palveluntarjoajien ilmaisia rajoja.",
     "goPremium": "Go Premium",
     "bundled": "niputettu",
     "planGeneric": "Premium"

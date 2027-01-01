@@ -12,6 +12,7 @@ import { KeenableProvider } from './keenable.js';
 import { OutcrawlProvider } from './outcrawl.js';
 import { TinyFishProvider } from './tinyfish.js';
 import { SerpApiProvider } from './serpapi.js';
+import { ContextDevProvider } from './contextdev.js';
 import { LlmKiwiProvider } from './llmkiwi.js';
 import { KeylessDecisionProvider } from './decision-only.js';
 import { CloudflareProvider } from './cloudflare.js';
@@ -356,6 +357,7 @@ register(new KeenableProvider());
 register(new OutcrawlProvider());
 register(new TinyFishProvider());
 register(new SerpApiProvider());
+register(new ContextDevProvider());
 
 // Cloudflare Workers AI - OpenAI-compatible endpoint (key = "account_id:token")
 register(new CloudflareProvider());
@@ -382,6 +384,10 @@ register(new OpenAICompatProvider({
   platform: 'huggingface',
   name: 'HuggingFace Router',
   baseUrl: 'https://router.huggingface.co/v1',
+  // The router's /models is public: it answers 200 to any key, even a made-up
+  // one, and sends ~340 KB each time. whoami-v2 is small and 401s a bad token
+  // (#2772).
+  validateUrl: 'https://huggingface.co/api/whoami-v2',
 }));
 
 // Moonshot direct integration was dropped in V4 (paid-only); MiniMax direct

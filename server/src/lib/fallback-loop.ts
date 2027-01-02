@@ -50,7 +50,9 @@ import {
   getModelForbiddenCooldownMs,
   learnLimitFromError,
   learnContextWindowFromError,
+  nextDailyReset,
   pacificMidnight,
+  PAYMENT_REQUIRED_COOLDOWN_MS,
   MAX_KEY_CONCURRENCY_WAIT_MS,
   type CooldownDecision,
   type CooldownSource,
@@ -445,6 +447,10 @@ export interface FallbackState {
   // MODEL_NOT_FOUND_PLATFORM_LIMIT distinct misses the platform joins
   // skipPlatforms for the rest of the request.
   modelNotFoundPlatforms: Map<string, Set<number>>;
+  // DISTINCT models per platform that answered "this model is overloaded" on
+  // this request. From BUSY_MODELS_PLATFORM_LIMIT on, the platform goes last:
+  // it is tried again only when no other provider can serve (#2779).
+  busyPlatforms: Map<string, Set<number>>;
 }
 
 /** Total for the next dispatch. Input-only observations still need output space. */
@@ -457,7 +463,7 @@ export function fallbackRoutingTokens(state: FallbackState, estimatedTotal: numb
 }
 
 export function newFallbackState(): FallbackState {
-  return { skipKeys: new Set<string>(), skipModels: new Set<number>(), skipPlatforms: new Set<string>(), modelNotFoundPlatforms: new Map() };
+  return { skipKeys: new Set<string>(), skipModels: new Set<number>(), skipPlatforms: new Set<string>(), modelNotFoundPlatforms: new Map(), busyPlatforms: new Map() };
 }
 
 // DISTINCT model_not_found hops on one platform, within one request, before the
@@ -466,6 +472,31 @@ export function newFallbackState(): FallbackState {
 // (NavyAI: 24 models tried in one session, 0 ok, #1218). 3 keeps one fluke
 // removal from condemning a provider.
 export const MODEL_NOT_FOUND_PLATFORM_LIMIT = 3;
+
+// One busy Gemini says nothing about its siblings (#1757), so the first
+// overload still moves to a sibling model. Two different busy models on one
+// platform mean the provider is short of capacity right now, and each refusal
+// can take 15 s: a third one used up the whole 45 s budget with other
+// providers never tried (#2779).
+export const BUSY_MODELS_PLATFORM_LIMIT = 2;
+
+/** Pick the next route with busy platforms held back, and fall back to them
+ *  when no other provider can serve this request. */
+function routeAroundBusyPlatforms(state: FallbackState, route: () => RouteResult): RouteResult {
+  const held = [...state.busyPlatforms]
+    .filter(([platform, models]) => models.size >= BUSY_MODELS_PLATFORM_LIMIT && !state.skipPlatforms.has(platform))
+    .map(([platform]) => platform);
+  if (held.length === 0) return route();
+  for (const platform of held) state.skipPlatforms.add(platform);
+  try {
+    return route();
+  } catch {
+    for (const platform of held) state.skipPlatforms.delete(platform);
+    return route();
+  } finally {
+    for (const platform of held) state.skipPlatforms.delete(platform);
+  }
+}
 
 // Milliseconds until the next UTC midnight — when most providers' daily free
 // allocations reset. Floored at one minute so a hit seconds before midnight
@@ -484,15 +515,17 @@ export function msUntilNextPacificMidnight(now = Date.now()): number {
 
 /**
  * The one true cooldown-duration selection after a retryable upstream failure:
- *   - 402 out-of-credits  → a full day (PAYMENT_REQUIRED_COOLDOWN_MS)
+ *   - 402 out-of-credits  → a full day (PAYMENT_REQUIRED_COOLDOWN_MS), cut short
+ *     at the 1st of the month, when monthly free credit renews (#2779)
  *   - 403 model-not-on-tier → a full day (MODEL_FORBIDDEN_COOLDOWN_MS), because a
  *     tier/subscription gate won't clear on the next minute window (issue #256).
  *     Both honour the operator's cooldown ceiling (#952): relay endpoints emit
  *     these for transient reasons, and a day is then far too long.
  *   - a 429 that says the DAILY free allocation is spent (Cloudflare "used up
  *     your daily free allocation of 10,000 neurons") → benched until the next
- *     UTC midnight, like the 402 path. The old transient 90s cooldown made the
- *     router re-pick a dead-for-the-day provider all day long. An explicit
+ *     UTC midnight, or the provider's own documented reset (nextDailyReset).
+ *     The old transient 90s cooldown made the router re-pick a
+ *     dead-for-the-day provider all day long. An explicit
  *     provider Retry-After wins over the midnight heuristic: rolling daily
  *     windows (Groq RPD "try again in 7m12s" with a Retry-After header) reset
  *     well before midnight, and the provider knows its own reset time best.
@@ -540,7 +573,7 @@ export function cooldownDecisionForError(route: RouteResult, err: any): Cooldown
   // Before the model-forbidden check: a suspended account is a 403 too, but
   // it is the KEY that is out, for as long as an empty balance would be, and
   // likewise not capped by the operator ceiling (#2400).
-  if (isAccountSuspendedError(err)) return { durationMs: getPaymentRequiredCooldownMs(), source: 'credit' };
+  if (isAccountSuspendedError(err)) return { durationMs: PAYMENT_REQUIRED_COOLDOWN_MS, source: 'credit' };
   if (isModelAccessForbiddenError(err)) return { durationMs: getModelForbiddenCooldownMs(), source: 'tier' };
   if (isDailyQuotaExhaustedError(err)) {
     if (route.platform === 'google') {
@@ -548,7 +581,12 @@ export function cooldownDecisionForError(route: RouteResult, err: any): Cooldown
       // reopen a daily allowance before the Pacific reset (#1339).
       return { durationMs: Math.max(msUntilNextPacificMidnight(), err?.retryAfterMs ?? 0), source: 'authoritative' };
     }
-    return { durationMs: err?.retryAfterMs ?? msUntilNextUtcMidnight(), source: 'authoritative' };
+    const now = Date.now();
+    const reset = nextDailyReset(route.platform, now);
+    return {
+      durationMs: err?.retryAfterMs ?? (reset === null ? msUntilNextUtcMidnight(now) : Math.max(reset - now, 60_000)),
+      source: 'authoritative',
+    };
   }
   return getCooldownDecisionForLimit(
     route.platform,
@@ -798,6 +836,11 @@ export function recordRetryableFailure(route: RouteResult, err: any, state: Fall
   // users", #2466) stays open to sibling keys: they may be older accounts.
   if ((isModelNotFoundError(err) && !isAccountScopedModelNotFound(err)) || (isModelAccessForbiddenError(err) && !isKeyScopedFailure(err)) || isContextTooLargeError(err) || isModelScopedOverloadError(err) || err?.skipModelForRequest === true) {
     state.skipModels.add(route.modelDbId);
+  }
+  if (isModelScopedOverloadError(err) && !route.endpointScope) {
+    const busy = state.busyPlatforms.get(route.platform) ?? new Set<number>();
+    busy.add(route.modelDbId);
+    state.busyPlatforms.set(route.platform, busy);
   }
   // A stale CATALOG (not a single dead model) answers model-not-found on every
   // sibling model in a row: NavyAI served 24 models over one session, 0 ok,
@@ -2165,7 +2208,7 @@ async function runFallbackLoopAttempts(hooks: FallbackHooks, trace: RequestTrace
 
     let route: RouteResult;
     try {
-      route = hooks.route(attempt);
+      route = routeAroundBusyPlatforms(hooks.state, () => hooks.route(attempt));
     } catch (routeErr) {
       // With no candidate to supply an endpoint-specific allowance, retain
       // the original timeout diagnosis when the base budget is already spent.
